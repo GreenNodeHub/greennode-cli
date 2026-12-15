@@ -61,7 +61,7 @@ curl -fsSL "${BASE}/releases/download/${VTAG}/SHA256SUMS" -o "$SUMS" \
 EXPECTED="$(grep -E "grn-${PLATFORM}-${VTAG}(\.exe)?\$" "$SUMS" | awk '{print $1}' | head -1)"
 [ -n "$EXPECTED" ] || die "no checksum line for ${PLATFORM} in SHA256SUMS — the release may not ship this platform."
 # Sanity: it's 64 hex.
-echo "$EXPECTED" | grep -qE '^[0-9a-f]{64}$' || die "malformed checksum for ${PLATFORM}: ${EXPECTED}"
+grep -qE '^[0-9a-f]{64}$' <<<"$EXPECTED" || die "malformed checksum for ${PLATFORM}: ${EXPECTED}"
 
 # --- Step 5: download binary ---
 BIN="$TMP/grn"
