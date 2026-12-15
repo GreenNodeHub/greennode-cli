@@ -189,6 +189,79 @@ grn --version
 - `wait nodegroup-active` — Wait until a node group reaches ACTIVE status
 - `wait nodegroup-deleted` — Wait until a node group is fully deleted
 
+### Available VLB Commands
+
+VLB (VNG Load Balancer) commands are grouped by resource:
+`grn vlb <resource> <command>`. `loadbalancer` can be shortened to `lb`, and
+`certificate` to `ca`.
+
+```bash
+grn vlb lb list --output table
+```
+
+**Load Balancer** (`grn vlb loadbalancer`)
+
+- `list` — List load balancers
+- `get` — Get details of a load balancer
+- `create` — Create a new load balancer
+- `delete` — Delete a load balancer
+- `resize` — Resize a load balancer to a different package
+- `update-bandwidth` — Update the bandwidth package of a load balancer
+- `configure-scaling` — Configure the HA scaling group of a load balancer
+- `clone` — Clone an existing load balancer
+- `get-clone-metadata` — Get the clone metadata of a load balancer
+- `list-by-subnet` — List the load balancers attached to a subnet
+- `list-headers` — List the headers a listener can insert
+- `list-scale-history` — List the scale history of a load balancer
+- `wait-active` — Wait until a load balancer reaches ACTIVE
+- `wait-deleted` — Wait until a load balancer is fully deleted
+
+**Listener** (`grn vlb listener`)
+
+- `list` — List the listeners of a load balancer
+- `get` — Get details of a listener
+- `create` — Create a new listener
+- `update` — Update a listener
+- `delete` — Delete a listener
+
+**L7 Policy** (`grn vlb listener policy`)
+
+- `list` — List the L7 policies of a listener
+- `get` — Get details of an L7 policy
+- `create` — Create a new L7 policy
+- `update` — Update an L7 policy
+- `delete` — Delete an L7 policy
+
+**Pool** (`grn vlb pool`)
+
+- `list` — List the pools of a load balancer
+- `get` — Get details of a pool
+- `get-health-monitor` — Get the health monitor of a pool
+- `create` — Create a new pool
+- `update` — Update a pool
+- `delete` — Delete a pool
+
+**Pool Member** (`grn vlb pool member`)
+
+- `list` — List the members of a pool
+- `update` — Replace the members of a pool (use `--keep-existing` to add instead)
+
+**Certificate** (`grn vlb certificate`)
+
+- `list` — List certificates
+- `get` — Get details of a certificate
+- `create` — Import a certificate
+- `delete` — Delete a certificate
+
+**Package** (`grn vlb package`)
+
+- `list` — List load balancer packages
+
+Every change puts the load balancer into `UPDATING`, and the next change is
+rejected until it is `ACTIVE` again. Run `grn vlb lb wait-active` between
+changes. See the [VLB command reference](https://greennodehub.github.io/greennode-cli/commands/vlb/)
+for a full walkthrough.
+
 ## Getting Help
 
 The best way to interact with our team is through GitHub:
@@ -202,6 +275,7 @@ The best way to interact with our team is through GitHub:
 - [Changelog](CHANGELOG.md)
 - [Contributing Guide](CONTRIBUTING.md)
 - [GreenNode Console](https://hcm-3.console.vngcloud.vn/)
+- [GreenNode MCP servers](https://github.com/GreenNodeHub/greennode-mcp) — let AI assistants (Claude, Cursor, ...) manage VKS, vLB, vServer and other GreenNode services
 
 ## License
 
