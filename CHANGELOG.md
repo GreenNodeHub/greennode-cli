@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.18.1](https://github.com/GreenNodeHub/greennode-cli/compare/v1.18.0...v1.18.1) (2026-12-15)
+
+
+### Bug Fixes
+
+* **install:** avoid grep -q pipe race flagged by shellcheck SC2337 ([#34](https://github.com/GreenNodeHub/greennode-cli/issues/34)) ([461f282](https://github.com/GreenNodeHub/greennode-cli/commit/461f28260c5852bb97596a725ab677be5dda6d25))
+
+
+### Documentation
+
+* add VLB commands and the MCP servers link to the README ([#32](https://github.com/GreenNodeHub/greennode-cli/issues/32)) ([fa0e353](https://github.com/GreenNodeHub/greennode-cli/commit/fa0e353db275fadaa7e5eabd754aa92923239295))
+
 ## [1.18.0](https://github.com/GreenNodeHub/greennode-cli/compare/v1.17.0...v1.18.0) (2026-11-25)
 
 
